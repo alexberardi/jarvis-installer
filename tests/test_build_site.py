@@ -165,6 +165,44 @@ class RenderPage(unittest.TestCase):
     def test_no_placeholder_left(self) -> None:
         self.assertNotIn("{{", self.render())
 
+    def test_two_pieces_colour_coded(self) -> None:
+        html = self.render()
+        self.assertIn("Two pieces, one home", html)
+        for text in ("Jarvis home server", "Start here", "Jarvis for your computer", "Optional"):
+            self.assertIn(text, html)
+        self.assertIn('class="piece server"', html)
+        self.assertIn('class="piece computer"', html)
+        self.assertEqual(html.count('class="steps"'), 2)  # numbered steps in each piece
+
+    def test_download_buttons_say_their_os(self) -> None:
+        # detect.js picks the visitor's button by data-os; every download button has one.
+        import re
+
+        rel = build_site.resolve(load_fixture())
+        html = self.render()
+        for key, (_, _, _) in build_site.DOWNLOADS.items():
+            os_ = {"dmg": "mac", "exe": "windows", "deb": "linux"}[key.split("-")[1]]
+            self.assertRegex(html, rf'data-os="{os_}" href="{re.escape(rel.assets[key])}"', key)
+        self.assertIn('<script src="/detect.js"></script>', html)
+        self.assertTrue((ROOT / "public" / "detect.js").is_file())
+
+    def test_connection_picture_has_a_text_alternative(self) -> None:
+        html = self.render()
+        self.assertRegex(html, r'<svg[^>]*role="img"[^>]*aria-label="[^"]*computers, phones and speakers')
+
+    def test_nothing_technical_outside_advanced(self) -> None:
+        import re
+
+        html = self.render()
+        advanced = re.search(r'<section[^>]*id="advanced".*?</section>', html, re.S)
+        self.assertIsNotNone(advanced)
+        self.assertIn("<details", advanced.group(0))
+        self.assertIn("Install from a terminal (advanced)", advanced.group(0))
+        self.assertIn("setup-link", advanced.group(0))
+        rest = html.replace(advanced.group(0), "")
+        for word in ("7710", "setup-link", "jarvisd", "curl", "sudo"):
+            self.assertNotIn(word, rest, word)
+
 
 class BuildDir(unittest.TestCase):
     def test_build_writes_a_site_that_passes_the_check(self) -> None:

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Download Jarvis Automation: the server and the desktop agent for Jarvis, a private self-hosted voice assistant.">
+    <meta name="description" content="Download Jarvis Automation: the home server and Jarvis for your computer, for Jarvis, a private self-hosted voice assistant.">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#111115" media="(prefers-color-scheme: dark)">
@@ -23,9 +23,8 @@
           <h1>Download Jarvis Automation</h1>
           <p class="tagline">Your personal voice assistant. Private, self-hosted, and open source.</p>
           <p class="lede">
-            Jarvis Automation runs Jarvis on a computer of yours: one server for the household, no
-            Docker and no database to set up. Download the installer for your OS, run it, and open
-            the setup page.
+            Jarvis lives on a computer in your home and works for everyone in the household.
+            Download the home server, run the installer, and the setup page opens by itself.
           </p>
           <p class="note">
             <strong>Pre-release.</strong> Jarvis Automation is in pre-release ({{tag}}): expect rough
@@ -37,38 +36,124 @@
     </header>
 
     <main>
-      <section class="band" id="download">
+      <section class="band" id="download" aria-labelledby="download-heading">
         <div class="wrap">
-          <h2>Download</h2>
+          <h2 id="download-heading">Two pieces, one home</h2>
+          <p class="intro">
+            Start with the home server: one per home. Add Jarvis to the computers you use whenever
+            you like.
+          </p>
+          <p class="phone-note" hidden>
+            You're on a phone: open this page on a computer to install the home server.
+          </p>
+
+          <svg class="diagram" viewBox="0 0 360 168" width="360" height="168" role="img"
+               aria-label="One home server connects to your computers, phones and speakers.">
+            <g class="wires">
+              <path d="M128 84 C176 84 172 28 224 28"></path>
+              <path d="M128 84 L224 84"></path>
+              <path d="M128 84 C176 84 172 140 224 140"></path>
+            </g>
+            <rect class="box server" x="1" y="62" width="127" height="44" rx="8"></rect>
+            <text class="label server" x="64.5" y="89">Home server</text>
+            <rect class="box computer" x="224" y="8" width="135" height="40" rx="8"></rect>
+            <text class="label computer" x="291.5" y="33">Computers</text>
+            <rect class="box" x="224" y="64" width="135" height="40" rx="8"></rect>
+            <text class="label" x="291.5" y="89">Phones</text>
+            <rect class="box" x="224" y="120" width="135" height="40" rx="8"></rect>
+            <text class="label" x="291.5" y="145">Speakers</text>
+          </svg>
 
           <div class="products">
-            <div class="os server">
-              <h3>Server</h3>
+            <div class="piece server">
+              <p class="badge">Start here</p>
+              <h3>Jarvis home server</h3>
               <p class="hint">
-                Install it once, on the computer that stays on (a desktop, a mini PC, a home server).
+                Once per home, on the computer that stays on (a desktop, a mini PC, a home server).
                 It runs Jarvis for everyone in the household.
               </p>
-              <p class="links">
+              <div class="downloads">
+                <p class="links">
                 {{server_downloads}}
-              </p>
+                </p>
+              </div>
+              <ol class="steps">
+                <li>
+                  <span class="num">1</span>
+                  <div>
+                    <h4>Download and run the installer</h4>
+                    <p>On the computer that stays on.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">2</span>
+                  <div>
+                    <h4>Finish in the setup page</h4>
+                    <p>
+                      It opens by itself. Create the first account and choose how Jarvis thinks.
+                      Nothing large downloads until you choose.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">3</span>
+                  <div>
+                    <h4>Talk to Jarvis</h4>
+                    <p>Everyone at home can chat with Jarvis in a browser, the phone app or a speaker.</p>
+                  </div>
+                </li>
+              </ol>
             </div>
 
-            <div class="os agent">
-              <h3>Agent</h3>
+            <div class="piece computer">
+              <p class="badge">Optional</p>
+              <h3>Jarvis for your computer</h3>
               <p class="hint">
-                The desktop agent, for each person's own computer: talk to Jarvis there and let it
-                work on that computer. It installs for you only, without administrator rights.
+                On each computer you use: talk to Jarvis there and let it work on that computer for
+                you. It installs for you only, without administrator rights.
               </p>
-              <p class="links">
+              <div class="downloads">
+                <p class="links">
                 {{agent_downloads}}
-              </p>
+                </p>
+              </div>
+              <ol class="steps">
+                <li>
+                  <span class="num">1</span>
+                  <div>
+                    <h4>Download and run it</h4>
+                    <p>On your own computer, once the home server is set up.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">2</span>
+                  <div>
+                    <h4>Connect it to your home server</h4>
+                    <p>Sign in with your Jarvis account when it asks.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">3</span>
+                  <div>
+                    <h4>Ask Jarvis from that computer</h4>
+                    <p>Jarvis can now open, find and do things on it for you.</p>
+                  </div>
+                </li>
+              </ol>
             </div>
           </div>
 
-          <p class="hint">
-            macOS needs Apple silicon (Intel Macs are not supported); Windows needs amd64. A GPU is
-            optional. Other files and older versions are on the
-            <a href="{{releases_url}}">Releases page</a>.
+          <div class="phones" id="phones">
+            <h3>On your phone</h3>
+            <p>{{apps}}</p>
+          </div>
+
+          <p class="hint requirements">
+            Macs need Apple silicon (Intel Macs are not supported); Windows needs a 64-bit Intel or
+            AMD processor. On Linux, pick amd64 for most PCs and arm64 for a Raspberry Pi or another
+            ARM board. A graphics card is optional. Other files and older versions are on the
+            <a href="{{releases_url}}">Releases page</a>; help is in the
+            <a href="{{docs_url}}">documentation</a>.
           </p>
         </div>
       </section>
@@ -87,63 +172,29 @@
         </div>
       </section>
 
-      <section class="band alt" id="next">
-        <div class="wrap">
-          <h2>Then open the setup page</h2>
-          <ol class="steps">
-            <li>
-              <span class="num">1</span>
-              <div>
-                <h3>Open <code>http://&lt;host&gt;:7710/setup</code></h3>
-                <p>
-                  <code>&lt;host&gt;</code> is the computer you installed the server on. The
-                  installer opens the page for you (or prints the link, on a computer without a
-                  screen). Lost it? <code>sudo jarvisd setup-link</code> prints it again.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="num">2</span>
-              <div>
-                <h3>Run the setup wizard</h3>
-                <p>
-                  Create the first account, pick your hardware and a model. Nothing large is
-                  downloaded until you choose a model there.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="num">3</span>
-              <div>
-                <h3>Chat, and connect the agent, nodes and the app</h3>
-                <p>
-                  The web app stays on port <code>7710</code>: everyone in the household can chat
-                  with Jarvis there, and admins manage the server. {{apps}}
-                </p>
-              </div>
-            </li>
-          </ol>
-          <p class="links">
-            <a class="button" href="{{docs_url}}">Documentation</a>
-            <a class="button ghost" href="{{releases_url}}">Releases</a>
-          </p>
-        </div>
-      </section>
-
       <section class="band" id="advanced">
         <div class="wrap">
-          <h2>Advanced: install from a terminal</h2>
-          <p class="hint">
-            The same release ({{tag}}) from the command line: each line downloads the script, then
-            runs it. Prefer to read it first? Run the download on its own, open the script, then run
-            it.
-          </p>
-          <!-- These are the resolved release's own URLs (a published script installs its own
-               release). TODO: switch to the latest-release download URLs once a non-prerelease
-               exists; see API_URL in scripts/build-site.py. -->
-          <div class="os advanced">
-            {{advanced}}
-          </div>
+          <details>
+            <summary><h2>Install from a terminal (advanced)</h2></summary>
+            <p class="hint">
+              The same release ({{tag}}) from the command line: each line downloads the script, then
+              runs it. Prefer to read it first? Run the download on its own, open the script, then run
+              it.
+            </p>
+            <p class="hint">
+              The setup page is <code>http://&lt;host&gt;:7710/setup</code>, where
+              <code>&lt;host&gt;</code> is the computer you installed the server on; on a computer
+              without a screen the installer prints the link. Lost it?
+              <code>sudo jarvisd setup-link</code> prints it again. The web app stays on port
+              <code>7710</code>.
+            </p>
+            <!-- These are the resolved release's own URLs (a published script installs its own
+                 release). TODO: switch to the latest-release download URLs once a non-prerelease
+                 exists; see API_URL in scripts/build-site.py. -->
+            <div class="os advanced">
+              {{advanced}}
+            </div>
+          </details>
         </div>
       </section>
 
@@ -172,6 +223,7 @@
     </footer>
 
     <p class="sr-only" id="copy-status" role="status"></p>
+    <script src="/detect.js"></script>
     <script src="/copy.js"></script>
     <script src="/overview-video.js"></script>
   </body>
