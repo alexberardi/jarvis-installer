@@ -19,6 +19,10 @@
   --warning: #8a5300;
   --warning-soft: #fbefd9;
   --focus: #8A00C4;
+  /* Teal marks Jarvis for your computer (purple is the home server): direction C's accent in
+     jarvis-server tokens.py. AA on bg, surface and teal-soft in both themes. */
+  --teal: #0b6e66;
+  --teal-soft: #e0f2ef;
 
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
@@ -43,6 +47,8 @@
     --warning: #f0b44c;
     --warning-soft: #352a16;
     --focus: #c084fc;
+    --teal: #5fd8c9;
+    --teal-soft: #16302c;
   }
 }
 
@@ -137,13 +143,64 @@ h4 { margin: 32px 0 4px; font-size: 15px; line-height: 1.4; font-weight: 600; }
 .cmd + .hint { margin-top: 12px; }
 p { max-width: 70ch; }
 .hint { margin: 0; font-size: 14px; color: var(--muted); }
-#download > .wrap > .hint { margin-top: 24px; }
-#advanced > .wrap > .hint { margin-bottom: 24px; }
+#download .requirements { margin-top: 24px; }
+#advanced .hint { margin-top: 16px; }
+.intro { margin: -8px 0 0; color: var(--muted); }
+.phone-note { margin: 12px 0 0; font-weight: 600; }
 
-/* Downloads: Server (filled, the first thing to install) and Agent (outlined), one
-   button per platform, side by side from tablet up. */
-.products { display: grid; gap: 32px; }
-.os .links { flex-direction: column; margin-top: 12px; }
+/* The connection picture: server (purple) -> computers (teal), phones, speakers. */
+.diagram { display: block; width: 100%; max-width: 360px; height: auto; margin: 24px 0 32px; }
+.diagram .wires path { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+.diagram .box { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
+.diagram .box.server { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 1.5; }
+.diagram .box.computer { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.5; }
+.diagram .label { fill: var(--text); font: 600 14px var(--font); text-anchor: middle; }
+.diagram .label.server { fill: var(--primary); }
+.diagram .label.computer { fill: var(--teal); }
+
+/* The two pieces: the home server (purple, filled buttons, start here) and Jarvis for your
+   computer (teal, outlined buttons, optional), side by side from tablet up. */
+.products { display: grid; gap: 24px; }
+.piece {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-card);
+}
+.piece.computer { border-color: var(--teal); }
+.piece .badge { justify-self: start; width: fit-content; margin: 0 0 8px; }
+.piece .hint { margin-bottom: 16px; }
+.downloads .links { flex-direction: column; margin: 0; }
+.downloads .mine .button { min-height: 52px; font-size: 16px; }
+.others { margin-top: 4px; }
+.others summary,
+#advanced summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.others summary::-webkit-details-marker,
+#advanced summary::-webkit-details-marker { display: none; }
+.others summary::before,
+#advanced summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms var(--ease-out);
+}
+details[open] > summary::before { transform: rotate(45deg); }
+.others summary { font-size: 14px; font-weight: 600; color: var(--muted); }
+.others .links { margin-top: 4px; }
+#advanced summary h2 { margin: 0; }
+.piece .steps { margin-top: 24px; }
+.phones { margin-top: 32px; }
+.phones p { margin: 0; color: var(--muted); }
 
 /* Buttons */
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
@@ -161,16 +218,20 @@ p { max-width: 70ch; }
   text-decoration: none;
   transition: background-color 120ms ease, border-color 120ms ease, transform 100ms var(--ease-out);
 }
-.button.ghost,
-.agent .button {
+.button.ghost {
   background: var(--surface);
   border-color: var(--border-strong);
   color: var(--text);
 }
+.computer .button {
+  background: var(--surface);
+  border-color: var(--teal);
+  color: var(--text);
+}
 @media (hover: hover) and (pointer: fine) {
   .button:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
-  .button.ghost:hover,
-  .agent .button:hover { background: var(--surface-alt); border-color: var(--text); }
+  .button.ghost:hover { background: var(--surface-alt); border-color: var(--text); }
+  .computer .button:hover { background: var(--teal-soft); border-color: var(--teal); }
 }
 .button:active { transform: scale(0.98); }
 
@@ -234,7 +295,7 @@ p { max-width: 70ch; }
 /* Steps: the numbers are the order to do them in. */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
 .steps li { display: flex; gap: 16px; }
-.steps h3 { font-size: 15px; line-height: 1.4; }
+.steps h4 { margin: 0 0 4px; font-size: 15px; line-height: 1.4; }
 .steps p { margin: 0; color: var(--muted); }
 .num {
   flex: none;
@@ -249,6 +310,8 @@ p { max-width: 70ch; }
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
+.computer .num,
+.computer .badge { background: var(--teal-soft); color: var(--teal); }
 
 /* Command boxes */
 .cmd {
@@ -327,13 +390,15 @@ footer a:hover { color: var(--text); }
   h1 { font-size: 32px; }
   .band { padding: 48px 0; }
   h2 { font-size: 22px; }
-  .products { grid-template-columns: 1fr 1fr; gap: 0 40px; }
-  /* Line the two columns' buttons up whatever the length of each hint. */
-  .products > .os { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+  .products { grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  /* Line the two pieces' buttons and steps up whatever the length of each hint. */
+  .products > .piece { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; }
+  .piece { padding: 24px; }
 }
 
 /* Reduced motion: no press scale; the colour changes stay. */
 @media (prefers-reduced-motion: reduce) {
   .button, .copy { transition: background-color 120ms ease, border-color 120ms ease; }
+  .others summary::before, #advanced summary::before { transition: none; }
   .button:active, .copy:active { transform: none; }
 }

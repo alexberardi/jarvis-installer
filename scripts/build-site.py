@@ -106,7 +106,9 @@ def _downloads(rel: Release, product: str) -> str:
     rows = []
     for key, (p, label, _) in DOWNLOADS.items():
         if p == product and key in rel.assets:
-            rows.append(f'<a class="button dl" href="{_e(rel.assets[key])}">{_e(label)}</a>')
+            # data-os: public/detect.js moves the visitor's own button to the top.
+            os_ = {"dmg": "mac", "exe": "windows", "deb": "linux"}[key.split("-")[1]]
+            rows.append(f'<a class="button dl" data-os="{os_}" href="{_e(rel.assets[key])}">{_e(label)}</a>')
     if not rows:
         rows.append(f'<a class="button ghost" href="{_e(RELEASES_URL)}">See the Releases page</a>')
     return "\n              ".join(rows)
